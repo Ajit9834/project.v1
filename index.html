@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Finance Calculator</h1>
+        <nav>
+            <ul>
+                <li><a href="#sip-calculator">SIP Calculator</a></li>
+                <li><a href="#mf-calculator">Mutual Fund Calculator</a></li>
+                <li><a href="#cg-calculator">Capital Gains Calculator</a></li>
+                <li><a href="#emi-calculator">EMI Calculator</a></li>
+                <li><a href="#fd-calculator">FD Calculator</a></li>
+                <li><a href="#re-calculator">Real Estate Calculator</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sip-calculator" class="calculator">
+            <h2>SIP Calculator</h2>
+            <form>
+                <label for="sip-amount">Monthly Investment (₹):</label>
+                <input type="number" id="sip-amount" placeholder="e.g., 5000">
+                <label for="sip-rate">Expected Return Rate (% p.a.):</label>
+                <input type="number" id="sip-rate" placeholder="e.g., 12">
+                <label for="sip-time">Time Period (Years):</label>
+                <input type="number" id="sip-time" placeholder="e.g., 10">
+                <button type="button" onclick="calculateSIP()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Invested Amount: <span id="sip-invested">₹0</span></p>
+                <p>Estimated Returns: <span id="sip-returns">₹0</span></p>
+                <p>Total Value: <span id="sip-total">₹0</span></p>
+            </div>
+        </section>
+
+        <section id="mf-calculator" class="calculator" style="display: none;">
+            <h2>Mutual Fund Return Calculator</h2>
+            <form>
+                <label for="mf-amount">Total Investment (₹):</label>
+                <input type="number" id="mf-amount" placeholder="e.g., 100000">
+                <label for="mf-rate">Expected Return Rate (% p.a.):</label>
+                <input type="number" id="mf-rate" placeholder="e.g., 12">
+                <label for="mf-time">Time Period (Years):</label>
+                <input type="number" id="mf-time" placeholder="e.g., 5">
+                <button type="button" onclick="calculateMF()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Invested Amount: <span id="mf-invested">₹0</span></p>
+                <p>Estimated Returns: <span id="mf-returns">₹0</span></p>
+                <p>Total Value: <span id="mf-total">₹0</span></p>
+            </div>
+        </section>
+
+        <section id="cg-calculator" class="calculator" style="display: none;">
+            <h2>Capital Gains Calculator</h2>
+            <form>
+                <label for="cg-buy">Buy Price (₹):</label>
+                <input type="number" id="cg-buy" placeholder="e.g., 500000">
+                <label for="cg-sell">Sell Price (₹):</label>
+                <input type="number" id="cg-sell" placeholder="e.g., 700000">
+                <label for="cg-time">Investment Period (Years):</label>
+                <input type="number" id="cg-time" placeholder="e.g., 3">
+                <button type="button" onclick="calculateCG()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Capital Gain: <span id="cg-gain">₹0</span></p>
+                <p>Taxable Gain: <span id="cg-taxable">₹0</span></p>
+            </div>
+        </section>
+
+        <section id="emi-calculator" class="calculator" style="display: none;">
+            <h2>EMI Calculator</h2>
+            <form>
+                <label for="emi-amount">Loan Amount (₹):</label>
+                <input type="number" id="emi-amount" placeholder="e.g., 1000000">
+                <label for="emi-rate">Interest Rate (% p.a.):</label>
+                <input type="number" id="emi-rate" placeholder="e.g., 8.5">
+                <label for="emi-time">Loan Tenure (Years):</label>
+                <input type="number" id="emi-time" placeholder="e.g., 20">
+                <button type="button" onclick="calculateEMI()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Monthly EMI: <span id="emi-monthly">₹0</span></p>
+                <p>Total Interest: <span id="emi-interest">₹0</span></p>
+                <p>Total Payment: <span id="emi-total">₹0</span></p>
+            </div>
+        </section>
+
+        <section id="fd-calculator" class="calculator" style="display: none;">
+            <h2>FD Calculator</h2>
+            <form>
+                <label for="fd-amount">Principal Amount (₹):</label>
+                <input type="number" id="fd-amount" placeholder="e.g., 100000">
+                <label for="fd-rate">Interest Rate (% p.a.):</label>
+                <input type="number" id="fd-rate" placeholder="e.g., 7.5">
+                <label for="fd-time">Time Period (Years):</label>
+                <input type="number" id="fd-time" placeholder="e.g., 5">
+                <button type="button" onclick="calculateFD()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Principal Amount: <span id="fd-principal">₹0</span></p>
+                <p>Total Interest: <span id="fd-interest">₹0</span></p>
+                <p>Maturity Value: <span id="fd-maturity">₹0</span></p>
+            </div>
+        </section>
+
+        <section id="re-calculator" class="calculator" style="display: none;">
+            <h2>Real Estate Calculator</h2>
+            <form>
+                <label for="re-property-value">Property Value (₹):</label>
+                <input type="number" id="re-property-value" placeholder="e.g., 5000000">
+                <label for="re-down-payment">Down Payment (₹):</label>
+                <input type="number" id="re-down-payment" placeholder="e.g., 1000000">
+                <label for="re-interest-rate">Interest Rate (% p.a.):</label>
+                <input type="number" id="re-interest-rate" placeholder="e.g., 8">
+                <label for="re-loan-term">Loan Term (Years):</label>
+                <input type="number" id="re-loan-term" placeholder="e.g., 20">
+                <label for="re-rental-income">Monthly Rental Income (₹):</label>
+                <input type="number" id="re-rental-income" placeholder="e.g., 20000">
+                <button type="button" onclick="calculateRE()">Calculate</button>
+            </form>
+            <div class="result">
+                <h3>Result</h3>
+                <p>Loan Amount: <span id="re-loan-amount">₹0</span></p>
+                <p>Monthly EMI: <span id="re-emi">₹0</span></p>
+                <p>Net Monthly Cashflow: <span id="re-cashflow">₹0</span></p>
+                <p>Cap Rate: <span id="re-cap-rate">0%</span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
